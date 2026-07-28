@@ -1,0 +1,89 @@
+# k8s-dr-mcp Cluster Configuration
+#
+# Copy this file to cluster.yaml and edit with your cluster details.
+# All paths have sensible defaults for kubeadm-based clusters.
+
+cluster:
+  name: my-cluster
+  etcd_deployment: stacked      # stacked (etcd on CP nodes) or external
+  container_runtime: containerd  # containerd or crio
+  cni_plugin: calico             # calico, cilium, flannel, etc.
+
+  # SSH defaults (can be overridden per node)
+  ssh_defaults:
+    user: root
+    key_path: ~/.ssh/id_ed25519
+    port: 22
+    sudo: true
+    connect_timeout: 30
+    command_timeout: 120
+
+  # Optional bastion/jump host for reaching private networks
+  # bastion:
+  #   host: bastion.example.com
+  #   user: ubuntu
+  #   key_path: ~/.ssh/bastion_key
+  #   port: 22
+
+  # Control plane nodes (required, at least 1)
+  control_plane:
+    - name: cp-1
+      host: 10.0.0.11
+      ip: 10.0.0.11
+      etcd_member_name: cp-1
+      # ssh_user: ubuntu         # Override ssh_defaults.user
+      # ssh_key_path: ~/.ssh/cp1 # Override ssh_defaults.key_path
+
+    - name: cp-2
+      host: 10.0.0.12
+      ip: 10.0.0.12
+      etcd_member_name: cp-2
+
+    - name: cp-3
+      host: 10.0.0.13
+      ip: 10.0.0.13
+      etcd_member_name: cp-3
+
+  # External etcd nodes (only if etcd_deployment: external)
+  # etcd_nodes:
+  #   - name: etcd-1
+  #     host: 10.0.0.21
+  #     ip: 10.0.0.21
+  #     etcd_member_name: etcd-1
+  #   - name: etcd-2
+  #     host: 10.0.0.22
+  #     ip: 10.0.0.22
+  #     etcd_member_name: etcd-2
+  #   - name: etcd-3
+  #     host: 10.0.0.23
+  #     ip: 10.0.0.23
+  #     etcd_member_name: etcd-3
+
+  # Worker nodes (optional, for kubelet/runtime diagnostics)
+  workers:
+    - name: worker-1
+      host: 10.0.0.31
+      ip: 10.0.0.31
+
+    - name: worker-2
+      host: 10.0.0.32
+      ip: 10.0.0.32
+
+    - name: worker-3
+      host: 10.0.0.33
+      ip: 10.0.0.33
+
+  # File paths (defaults shown, override if your cluster uses non-standard paths)
+  # paths:
+  #   etcd_data_dir: /var/lib/etcd
+  #   etcd_backup_dir: /var/lib/etcd-backup
+  #   k8s_manifests: /etc/kubernetes/manifests
+  #   k8s_pki: /etc/kubernetes/pki
+  #   k8s_pki_etcd: /etc/kubernetes/pki/etcd
+  #   kubelet_config: /var/lib/kubelet/config.yaml
+  #   kubelet_kubeconfig: /etc/kubernetes/kubelet.conf
+  #   kubelet_flags: /var/lib/kubelet/kubeadm-flags.env
+  #   containerd_config: /etc/containerd/config.toml
+  #   crio_config: /etc/crio/crio.conf
+  #   cni_bin: /opt/cni/bin
+  #   cni_config: /etc/cni/net.d

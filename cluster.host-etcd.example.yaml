@@ -1,0 +1,67 @@
+# Example: Kubespray-deployed cluster with HOST etcd + Cilium CNI
+#
+# Copy to cluster.yaml (gitignored) and replace with your real hosts.
+#   cp cluster.host-etcd.example.yaml cluster.yaml
+#
+# "Host" etcd means etcd runs as a systemd unit on the control-plane nodes
+# (not as a static pod), so it is managed with `systemctl`, not kubelet.
+cluster:
+  name: example-prod
+  etcd_deployment: host
+  container_runtime: containerd
+  cni_plugin: cilium
+  cert_management: script        # certs renewed by a Kubespray script, not `kubeadm certs`
+
+  ssh_defaults:
+    user: debian
+    key_path: ~/.ssh/cluster_key
+    port: 22
+    sudo: true
+    connect_timeout: 30
+    command_timeout: 120
+
+  bastion:
+    host: bastion.example.com    # or a public IP
+    user: debian
+    key_path: ~/.ssh/cluster_key
+    port: 22
+
+  control_plane:
+    - name: example-prod-kube-master-00
+      host: 10.0.2.30
+      ip: 10.0.2.30
+      etcd_member_name: etcd1
+    - name: example-prod-kube-master-01
+      host: 10.0.2.31
+      ip: 10.0.2.31
+      etcd_member_name: etcd2
+    - name: example-prod-kube-master-02
+      host: 10.0.2.32
+      ip: 10.0.2.32
+      etcd_member_name: etcd3
+
+  workers:
+    - { name: example-prod-kube-node-00, host: 10.0.2.40, ip: 10.0.2.40 }
+    - { name: example-prod-kube-node-01, host: 10.0.2.41, ip: 10.0.2.41 }
+    - { name: example-prod-kube-node-02, host: 10.0.2.42, ip: 10.0.2.42 }
+    - { name: example-prod-kube-node-03, host: 10.0.2.43, ip: 10.0.2.43 }
+    - { name: example-prod-kube-node-04, host: 10.0.2.44, ip: 10.0.2.44 }
+
+  paths:
+    etcd_data_dir: /var/lib/etcd
+    etcd_backup_dir: /var/lib/etcd-backup
+    k8s_manifests: /etc/kubernetes/manifests
+    k8s_pki: /etc/kubernetes/ssl
+    k8s_pki_etcd: /etc/ssl/etcd/ssl
+    kubelet_config: /etc/kubernetes/kubelet-config.yaml
+    kubelet_kubeconfig: /etc/kubernetes/kubelet.conf
+    kubelet_flags: /etc/kubernetes/kubelet.env
+    containerd_config: /etc/containerd/config.toml
+    cni_bin: /opt/cni/bin
+    cni_config: /etc/cni/net.d
+    # Kubespray host-etcd specific
+    etcd_cert_dir: /etc/ssl/etcd/ssl
+    etcd_ca_cert: ca.pem
+    etcd_client_cert: "admin-{node}.pem"
+    etcd_client_key: "admin-{node}-key.pem"
+    etcd_env_file: /etc/etcd.env

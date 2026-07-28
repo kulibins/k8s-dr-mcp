@@ -1,0 +1,94 @@
+# ─────────────────────────────────────────────────────────────
+# Secrets & private infrastructure details — NEVER commit these
+# ─────────────────────────────────────────────────────────────
+
+# SSH private keys / known_hosts (mounted into the container at /config/ssh)
+ssh/*
+!ssh/.gitkeep
+!ssh/README.md
+# named explicitly as well, so a stray copy anywhere in the tree is still caught
+ssh/chero_cloud_tst
+ssh/cluster_tst_key
+**/chero_cloud_*
+**/cluster_*_key
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*_cloud_*
+
+# Environment files with real hosts, users and key paths
+.env
+.env.*
+!.env.example
+
+# Real cluster inventories (hostnames, private IPs, bastion addresses)
+cluster.yaml
+cluster.yml
+cluster.*.yaml
+cluster.*.yml
+cluster.prd
+cluster.prod
+cluster.tst
+cluster.dev
+!*.example.yaml
+!config.example.yaml
+
+# Kubeconfigs
+kubeconfig
+*.kubeconfig
+admin.conf
+
+# MCP client config — references local paths, bastions and kubeconfigs
+.mcp.json
+!.mcp.json.example
+
+# Claude Code local settings (machine-specific paths & hostnames)
+.claude/settings.local.json
+.claude/*.local.json
+
+# Audit logs / etcd snapshots pulled from clusters
+*.audit.log
+audit.log
+*.db
+*.snapshot
+backups/
+
+# ─────────────────────────────────────────────────────────────
+# Python
+# ─────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+.installed.cfg
+
+# Virtualenvs
+.venv/
+venv/
+env/
+ENV/
+
+# Test & type-check caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# ─────────────────────────────────────────────────────────────
+# Editors / OS
+# ─────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

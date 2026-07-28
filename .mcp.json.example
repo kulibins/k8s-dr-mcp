@@ -1,0 +1,34 @@
+{
+  "_comment": [
+    "Copy to .mcp.json (gitignored) and adjust paths, IPs and the bastion alias.",
+    "'k8s-dr' is this server: SSH-based recovery, used when the API server is DOWN.",
+    "'k8s' is a standard kubectl-based MCP server, used when the cluster is HEALTHY.",
+    "The bash wrapper opens an SSH tunnel to the API server through a bastion first;",
+    "drop it and just run npx if you can reach the API server directly."
+  ],
+  "mcpServers": {
+    "k8s-dr": {
+      "command": "docker",
+      "args": [
+        "run", "--rm", "-i",
+        "-v", "./cluster.yaml:/config/cluster.yaml:ro",
+        "-v", "./.env:/config/.env:ro",
+        "-v", "./ssh:/config/ssh:ro",
+        "k8s-dr-mcp:latest"
+      ],
+      "env": {
+        "K8S_DR_MODE": "readonly"
+      }
+    },
+    "k8s": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "fuser -k 6443/tcp 2>/dev/null; sleep 1; ssh -f -N -L 6443:10.0.1.30:6443 my-bastion 2>/dev/null; npx -y mcp-server-kubernetes@latest"
+      ],
+      "env": {
+        "KUBECONFIG": "~/.kube/config"
+      }
+    }
+  }
+}

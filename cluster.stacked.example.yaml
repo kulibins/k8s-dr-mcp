@@ -1,0 +1,67 @@
+# Example: Kubespray-deployed cluster with STACKED etcd + Calico CNI
+#
+# Copy to cluster.yaml (gitignored) and replace with your real hosts.
+#   cp cluster.stacked.example.yaml cluster.yaml
+#
+# "Stacked" means etcd runs as a static pod on the control-plane nodes.
+cluster:
+  name: example-tst
+  etcd_deployment: stacked
+  container_runtime: containerd
+  cni_plugin: calico
+
+  ssh_defaults:
+    user: debian
+    key_path: /config/ssh/cluster_key     # inside the container; ~/.ssh/... when run locally
+    port: 22
+    sudo: true
+    connect_timeout: 30
+    command_timeout: 120
+
+  # Jump host used to reach the private node network.
+  # Remove this block entirely if the nodes are directly reachable.
+  bastion:
+    host: bastion.example.com             # or a public IP
+    user: debian
+    key_path: /config/ssh/cluster_key
+    port: 22
+
+  control_plane:
+    - name: example-tst-kube-master-00
+      host: 10.0.1.30
+      ip: 10.0.1.30
+      etcd_member_name: etcd1
+    - name: example-tst-kube-master-01
+      host: 10.0.1.31
+      ip: 10.0.1.31
+      etcd_member_name: etcd2
+    - name: example-tst-kube-master-02
+      host: 10.0.1.32
+      ip: 10.0.1.32
+      etcd_member_name: etcd3
+
+  workers:
+    - { name: example-tst-kube-node-00, host: 10.0.1.40, ip: 10.0.1.40 }
+    - { name: example-tst-kube-node-01, host: 10.0.1.41, ip: 10.0.1.41 }
+    - { name: example-tst-kube-node-02, host: 10.0.1.42, ip: 10.0.1.42 }
+    - { name: example-tst-kube-node-03, host: 10.0.1.43, ip: 10.0.1.43 }
+    - { name: example-tst-kube-node-04, host: 10.0.1.44, ip: 10.0.1.44 }
+
+  # Kubespray uses non-kubeadm paths — these overrides are required.
+  paths:
+    etcd_data_dir: /var/lib/etcd
+    etcd_backup_dir: /var/lib/etcd-backup
+    k8s_manifests: /etc/kubernetes/manifests
+    k8s_pki: /etc/kubernetes/ssl
+    k8s_pki_etcd: /etc/ssl/etcd/ssl
+    kubelet_config: /etc/kubernetes/kubelet-config.yaml
+    kubelet_kubeconfig: /etc/kubernetes/kubelet.conf
+    kubelet_flags: /etc/kubernetes/kubelet.env
+    containerd_config: /etc/containerd/config.toml
+    cni_bin: /opt/cni/bin
+    cni_config: /etc/cni/net.d
+    etcd_cert_dir: /etc/ssl/etcd/ssl
+    etcd_ca_cert: ca.pem
+    etcd_client_cert: "admin-{node}.pem"
+    etcd_client_key: "admin-{node}-key.pem"
+    etcd_env_file: /etc/etcd.env

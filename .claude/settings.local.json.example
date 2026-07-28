@@ -1,0 +1,28 @@
+{
+  "_comment": "Copy to .claude/settings.local.json (gitignored). Machine-specific paths and cluster hostnames belong only in the local copy.",
+  "permissions": {
+    "allow": [
+      "Bash(python3:*)",
+      "Bash(python:*)",
+      "Bash(pip install:*)",
+      "Bash(docker build:*)",
+      "Bash(npx:*)",
+      "mcp__k8s-dr__dr_cluster_overview",
+      "mcp__k8s-dr__dr_check_api_health",
+      "mcp__k8s-dr__dr_check_services",
+      "mcp__k8s-dr__dr_check_static_pods",
+      "mcp__k8s-dr__dr_check_etcd_health",
+      "mcp__k8s-dr__dr_check_etcd_alarms",
+      "mcp__k8s-dr__dr_etcd_member_list",
+      "mcp__k8s-dr__dr_get_logs",
+      "mcp__k8s-dr__dr_kubelet_status",
+      "mcp__k8s-dr__dr_kubelet_logs",
+      "mcp__k8s-dr__dr_runtime_containers",
+      "mcp__k8s-dr__dr_generate_recovery_plan"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "k8s-dr",
+    "k8s"
+  ]
+}
