@@ -6,7 +6,6 @@ use the three-gate safety model (mode + confirm + preflight).
 
 import logging
 import time
-from typing import Optional
 
 from fastmcp import Context, FastMCP
 
@@ -29,8 +28,9 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_etcd_snapshot(
         node: str,
-        output_path: Optional[str] = None,
-        ctx: Context = None,
+        output_path: str | None = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Take an etcd snapshot and verify its integrity.
 
@@ -100,7 +100,8 @@ def register(mcp: FastMCP) -> None:
     async def dr_etcd_snapshot_status(
         node: str,
         snapshot_path: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Check the status of an existing etcd snapshot file.
 
@@ -136,11 +137,12 @@ def register(mcp: FastMCP) -> None:
         initial_cluster: str,
         initial_advertise_peer_urls: str,
         initial_cluster_token: str = "etcd-cluster-1",
-        data_dir: Optional[str] = None,
+        data_dir: str | None = None,
         bump_revision: int = 1000,
         mark_compacted: bool = True,
         confirm: bool = False,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Restore etcd from a snapshot using etcdutl.
 
@@ -262,7 +264,8 @@ def register(mcp: FastMCP) -> None:
     async def dr_etcd_force_new_cluster(
         node: str,
         confirm: bool = False,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Force a new single-member etcd cluster for total quorum loss recovery.
 
@@ -384,7 +387,8 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_etcd_member_list(
         node: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """List all etcd cluster members. Read-only operation.
 
@@ -421,7 +425,8 @@ def register(mcp: FastMCP) -> None:
         new_member_name: str,
         peer_urls: str,
         confirm: bool = False,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Add a new member to the etcd cluster.
 
@@ -468,7 +473,8 @@ def register(mcp: FastMCP) -> None:
         node: str,
         member_id: str,
         confirm: bool = False,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Remove a member from the etcd cluster.
 
@@ -510,7 +516,8 @@ def register(mcp: FastMCP) -> None:
     async def dr_etcd_alarm_disarm(
         node: str,
         confirm: bool = False,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Disarm all active etcd alarms (NOSPACE, CORRUPT).
 
@@ -555,7 +562,8 @@ def register(mcp: FastMCP) -> None:
     async def dr_etcd_defrag(
         node: str,
         confirm: bool = False,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Defragment etcd storage to reclaim disk space.
 
@@ -609,7 +617,8 @@ def register(mcp: FastMCP) -> None:
         node: str,
         revision: int,
         confirm: bool = False,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Compact etcd history up to a specific revision.
 

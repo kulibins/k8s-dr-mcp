@@ -5,7 +5,6 @@ Cert files live in /etc/kubernetes/pki/ and /etc/kubernetes/pki/etcd/.
 """
 
 import logging
-from typing import Optional
 
 from fastmcp import Context, FastMCP
 
@@ -33,7 +32,8 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_certs_check_expiration(
         node: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Check expiration dates of all Kubernetes certificates.
 
@@ -88,7 +88,8 @@ def register(mcp: FastMCP) -> None:
     async def dr_certs_inspect(
         node: str,
         cert_path: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Inspect a specific certificate file with openssl.
 
@@ -130,7 +131,8 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_certs_inspect_all(
         node: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Inspect all certificates in /etc/kubernetes/pki/ and pki/etcd/.
 
@@ -183,7 +185,8 @@ def register(mcp: FastMCP) -> None:
         node: str,
         target_host: str = "localhost",
         target_port: int = 6443,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Verify TLS connectivity and certificate chain to a service.
 
@@ -219,7 +222,8 @@ def register(mcp: FastMCP) -> None:
     async def dr_certs_renew_all(
         node: str,
         confirm: bool = False,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Renew all Kubernetes certificates using kubeadm.
 
@@ -297,7 +301,8 @@ def register(mcp: FastMCP) -> None:
         node: str,
         cert_name: str,
         confirm: bool = False,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Renew a specific Kubernetes certificate.
 
@@ -366,8 +371,9 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_certs_backup(
         node: str,
-        backup_path: Optional[str] = None,
-        ctx: Context = None,
+        backup_path: str | None = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Create a tarball backup of the entire PKI directory.
 

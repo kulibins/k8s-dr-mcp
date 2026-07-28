@@ -28,16 +28,16 @@ that's already having a bad day.
 ```
 ┌───────────────────────────── CLUSTER HEALTHY ──────────────────────────────┐
 │                                                                            │
-│   LLM ──► kubectl MCP ──► kube-apiserver ──► etcd            ✓ works    │
+│   LLM ──► kubectl MCP ──► kube-apiserver ──► etcd               ✓ works    │
 │                                                                            │
 └────────────────────────────────────────────────────────────────────────────┘
 
 ┌────────────────────────── CONTROL PLANE IS DOWN ───────────────────────────┐
 │                                                                            │
-│   LLM ──► kubectl MCP ──► kube-apiserver  ✗                  ✗ dead     │
+│   LLM ──► kubectl MCP ──► kube-apiserver  ✗                     ✗ dead     │
 │                              nothing left to talk to                       │
 │                                                                            │
-│   LLM ──► k8s-dr-mcp  ──► SSH ──► the node itself            ✓ works    │
+│   LLM ──► k8s-dr-mcp  ──► SSH ──► the node itself               ✓ works    │
 │                                      systemctl · etcdctl ·                 │
 │                                      kubeadm · crictl · journalctl         │
 │                                                                            │

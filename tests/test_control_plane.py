@@ -1,7 +1,6 @@
 """Tests for control plane tools."""
 
 import pytest
-
 from fastmcp import FastMCP
 
 from k8s_dr_mcp.tools.control_plane import register

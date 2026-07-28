@@ -6,7 +6,6 @@ never modify state. The 'diagnostics' group is always implicitly enabled.
 
 import json
 import logging
-from typing import Optional
 
 from fastmcp import Context, FastMCP
 
@@ -98,7 +97,7 @@ def register(mcp: FastMCP) -> None:
         return {"node": node, **results}
 
     @mcp.tool
-    async def dr_check_etcd_health(node: Optional[str] = None, ctx: Context = None) -> dict:
+    async def dr_check_etcd_health(node: str | None = None, *, ctx: Context) -> dict:
         """Check etcd cluster health, member status, and quorum.
 
         Runs etcdctl endpoint health/status and member list.
@@ -166,7 +165,7 @@ def register(mcp: FastMCP) -> None:
         }
 
     @mcp.tool
-    async def dr_check_etcd_alarms(node: Optional[str] = None, ctx: Context = None) -> dict:
+    async def dr_check_etcd_alarms(node: str | None = None, *, ctx: Context) -> dict:
         """Check for active etcd alarms (NOSPACE, CORRUPT).
 
         Args:
@@ -229,8 +228,9 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_check_ports(
         node: str,
-        ports: Optional[list[int]] = None,
-        ctx: Context = None,
+        ports: list[int] | None = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Check if critical Kubernetes ports are listening on a node.
 
@@ -262,8 +262,9 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_check_services(
         node: str,
-        services: Optional[list[str]] = None,
-        ctx: Context = None,
+        services: list[str] | None = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Check systemd service status on a node.
 
@@ -297,8 +298,9 @@ def register(mcp: FastMCP) -> None:
         node: str,
         unit: str,
         lines: int = 100,
-        since: Optional[str] = None,
-        ctx: Context = None,
+        since: str | None = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Retrieve systemd journal logs for a specific unit.
 
@@ -373,8 +375,9 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_check_disk_usage(
         node: str,
-        paths: Optional[list[str]] = None,
-        ctx: Context = None,
+        paths: list[str] | None = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Check disk usage on critical paths.
 

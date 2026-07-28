@@ -6,10 +6,8 @@
 ssh/*
 !ssh/.gitkeep
 !ssh/README.md
-# named explicitly as well, so a stray copy anywhere in the tree is still caught
-ssh/chero_cloud_tst
-ssh/cluster_tst_key
-**/chero_cloud_*
+# caught anywhere in the tree, not just under ssh/
+**/*_cloud_*
 **/cluster_*_key
 *.pem
 *.key

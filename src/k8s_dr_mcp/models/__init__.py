@@ -12,8 +12,8 @@ __all__ = [
     "ClusterConfig",
     "NodeConfig",
     "PathsConfig",
-    "SSHDefaults",
     "PreflightCheck",
     "PreflightResult",
+    "SSHDefaults",
     "ToolResult",
 ]

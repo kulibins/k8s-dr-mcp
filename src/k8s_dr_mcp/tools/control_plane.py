@@ -6,7 +6,6 @@ and handle restarting control plane components by moving manifests.
 
 import asyncio
 import logging
-from typing import Optional
 
 from fastmcp import Context, FastMCP
 
@@ -27,7 +26,8 @@ def register(mcp: FastMCP) -> None:
     async def dr_cp_get_manifest(
         node: str,
         component: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Read a static pod manifest for a control plane component.
 
@@ -78,7 +78,8 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_cp_validate_manifests(
         node: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Validate all static pod manifests for YAML syntax errors.
 
@@ -128,8 +129,9 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_cp_backup_manifests(
         node: str,
-        backup_path: Optional[str] = None,
-        ctx: Context = None,
+        backup_path: str | None = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Backup all static pod manifests. Requires readwrite mode.
 
@@ -164,7 +166,8 @@ def register(mcp: FastMCP) -> None:
         node: str,
         component: str,
         confirm: bool = False,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Restart a single control plane component by moving its manifest.
 
@@ -315,7 +318,8 @@ def register(mcp: FastMCP) -> None:
     async def dr_cp_restart_all(
         node: str,
         confirm: bool = False,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Restart all control plane components in the correct order.
 
@@ -432,7 +436,8 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_cp_check_images(
         node: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Check if container images referenced in manifests are available locally.
 
@@ -486,7 +491,8 @@ def register(mcp: FastMCP) -> None:
     async def dr_cp_diff_manifests(
         node_a: str,
         node_b: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Compare static pod manifests between two control plane nodes.
 

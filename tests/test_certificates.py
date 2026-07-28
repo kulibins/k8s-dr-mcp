@@ -1,7 +1,6 @@
 """Tests for certificate tools."""
 
 import pytest
-
 from fastmcp import FastMCP
 
 from k8s_dr_mcp.tools.certificates import register

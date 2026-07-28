@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import logging
 from dataclasses import dataclass
 from pathlib import Path
@@ -98,7 +99,7 @@ class SSHConnectionPool:
                 # Test if connection is still alive
                 await self._bastion_conn.run("true", check=False, timeout=5)
                 return self._bastion_conn
-            except Exception:
+            except Exception:  # noqa: BLE001 - liveness probe: any failure means reconnect
                 self._bastion_conn = None
 
         logger.info(f"Connecting to bastion {self._bastion.host}:{self._bastion.port}")
@@ -121,7 +122,7 @@ class SSHConnectionPool:
                 try:
                     await conn.run("true", check=False, timeout=5)
                     return conn
-                except Exception:
+                except Exception:  # noqa: BLE001 - liveness probe: any failure means reconnect
                     logger.debug(f"Stale connection to {node_name}, reconnecting")
                     del self._connections[node_name]
 
@@ -243,18 +244,14 @@ class SSHConnectionPool:
 
     async def close_all(self) -> None:
         """Close all SSH connections."""
-        for name, conn in self._connections.items():
-            try:
+        for conn in self._connections.values():
+            with contextlib.suppress(Exception):
                 conn.close()
-            except Exception:
-                pass
         self._connections.clear()
 
         if self._bastion_conn:
-            try:
+            with contextlib.suppress(Exception):
                 self._bastion_conn.close()
-            except Exception:
-                pass
             self._bastion_conn = None
 
         logger.info("All SSH connections closed")

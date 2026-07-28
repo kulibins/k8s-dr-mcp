@@ -47,12 +47,8 @@ jobs:
       - run: pytest tests/ -v --cov=k8s_dr_mcp --cov-report=term-missing
 
   types:
-    # Advisory, not a gate. FastMCP tools declare the injected context as
-    # `ctx: Context = None`; mypy reads that as an implicit Optional and flags
-    # every such signature. See the note in pyproject.toml's [tool.mypy].
-    name: type-check (advisory)
+    name: type-check
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

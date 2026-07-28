@@ -5,7 +5,6 @@ The runtime type is determined from cluster.container_runtime.
 """
 
 import logging
-from typing import Optional
 
 from fastmcp import Context, FastMCP
 
@@ -22,7 +21,8 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_runtime_status(
         node: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Check container runtime systemd service status. Read-only operation.
 
@@ -48,7 +48,8 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_runtime_config(
         node: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Read the container runtime configuration file. Read-only operation.
 
@@ -83,8 +84,9 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_runtime_containers(
         node: str,
-        filter: Optional[str] = None,
-        ctx: Context = None,
+        filter: str | None = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """List all containers on a node using crictl. Read-only operation.
 
@@ -113,7 +115,8 @@ def register(mcp: FastMCP) -> None:
         node: str,
         container_id: str,
         tail: int = 100,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Get logs from a specific container using crictl. Read-only operation.
 
@@ -137,7 +140,8 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_runtime_images(
         node: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """List all container images cached on a node. Read-only operation.
 
@@ -159,7 +163,8 @@ def register(mcp: FastMCP) -> None:
     async def dr_runtime_restart(
         node: str,
         confirm: bool = False,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Restart the container runtime service.
 

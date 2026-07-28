@@ -6,7 +6,6 @@ components (which are static pods), kubelet runs as a systemd service.
 
 import logging
 import re
-from typing import Optional
 
 from fastmcp import Context, FastMCP
 
@@ -37,7 +36,8 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_kubelet_status(
         node: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Check kubelet systemd service status. Read-only operation.
 
@@ -58,7 +58,8 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_kubelet_config(
         node: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Read the kubelet configuration file. Read-only operation.
 
@@ -84,7 +85,8 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_kubelet_flags(
         node: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Read kubelet startup flags from kubeadm-flags.env. Read-only operation.
 
@@ -108,7 +110,8 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_kubelet_kubeconfig(
         node: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Read the kubelet kubeconfig with sensitive fields masked. Read-only.
 
@@ -143,7 +146,8 @@ def register(mcp: FastMCP) -> None:
     async def dr_kubelet_restart(
         node: str,
         confirm: bool = False,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Restart the kubelet systemd service.
 
@@ -194,8 +198,9 @@ def register(mcp: FastMCP) -> None:
     async def dr_kubelet_logs(
         node: str,
         lines: int = 100,
-        since: Optional[str] = None,
-        ctx: Context = None,
+        since: str | None = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Retrieve kubelet journal logs. Read-only operation.
 
@@ -228,7 +233,8 @@ def register(mcp: FastMCP) -> None:
         node: str,
         service: str,
         confirm: bool = False,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Start a systemd service on a node.
 
@@ -286,7 +292,8 @@ def register(mcp: FastMCP) -> None:
         node: str,
         service: str,
         confirm: bool = False,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Stop a systemd service on a node.
 

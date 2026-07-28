@@ -8,7 +8,7 @@ workflows with step-by-step progress reporting.
 import asyncio
 import logging
 import time
-from typing import Any, Optional
+from typing import Any
 
 from fastmcp import Context, FastMCP
 
@@ -50,9 +50,10 @@ def register(mcp: FastMCP) -> None:
 
     @mcp.tool
     async def dr_recover_expired_certs(
-        nodes: Optional[list[str]] = None,
+        nodes: list[str] | None = None,
         confirm: bool = False,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Recover from expired certificates on control plane nodes.
 
@@ -186,7 +187,8 @@ def register(mcp: FastMCP) -> None:
         node: str,
         snapshot_path: str,
         confirm: bool = False,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Restore etcd from a snapshot on a single node.
 
@@ -352,7 +354,8 @@ def register(mcp: FastMCP) -> None:
     async def dr_recover_etcd_cluster(
         snapshot_path: str,
         confirm: bool = False,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Restore etcd from a snapshot on ALL control plane nodes.
 
@@ -410,7 +413,7 @@ def register(mcp: FastMCP) -> None:
             await ctx.info(f"Step 2: Restoring on {name}...")
 
             # Backup
-            backup_ok, backup_path = await backup_etcd_data(
+            _backup_ok, backup_path = await backup_etcd_data(
                 pool, name, data_dir, cluster.paths.etcd_backup_dir
             )
 
@@ -476,7 +479,8 @@ def register(mcp: FastMCP) -> None:
     async def dr_recover_quorum_loss(
         surviving_node: str,
         confirm: bool = False,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Recover from total etcd quorum loss using a surviving member.
 
@@ -629,9 +633,10 @@ def register(mcp: FastMCP) -> None:
 
     @mcp.tool
     async def dr_recover_full_cluster(
-        snapshot_path: Optional[str] = None,
+        snapshot_path: str | None = None,
         confirm: bool = False,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Attempt full cluster recovery with automatic diagnosis.
 
@@ -821,7 +826,8 @@ def register(mcp: FastMCP) -> None:
 
     @mcp.tool
     async def dr_generate_recovery_plan(
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Generate a recovery plan by diagnosing all nodes. Read-only operation.
 

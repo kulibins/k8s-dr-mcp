@@ -8,7 +8,6 @@ from typing import Any
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
-
 from fastmcp import FastMCP
 
 from k8s_dr_mcp.config import Settings

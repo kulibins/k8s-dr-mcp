@@ -10,8 +10,10 @@ RUN useradd --create-home --shell /bin/bash mcp
 
 WORKDIR /app
 
-# Copy and install
-COPY pyproject.toml ./
+# Copy and install. README.md and LICENSE are required at build time, not just
+# cosmetic: pyproject declares `readme` and `license-files`, and hatchling fails
+# metadata generation if either is missing from the build context.
+COPY pyproject.toml README.md LICENSE ./
 COPY src/ ./src/
 RUN pip install --no-cache-dir .
 

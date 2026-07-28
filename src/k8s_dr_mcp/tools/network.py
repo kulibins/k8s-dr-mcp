@@ -16,7 +16,8 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_net_cni_config(
         node: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Inspect CNI plugin configuration files. Read-only operation.
 
@@ -50,7 +51,8 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_net_cni_binaries(
         node: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """List installed CNI plugin binaries. Read-only operation.
 
@@ -76,7 +78,8 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_net_interfaces(
         node: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Show network interfaces and routing table. Read-only operation.
 
@@ -102,7 +105,8 @@ def register(mcp: FastMCP) -> None:
         source_node: str,
         target_node: str,
         port: int = 6443,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Test TCP connectivity between two nodes. Read-only operation.
 
@@ -148,7 +152,8 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_net_firewall(
         node: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Inspect firewall rules on a node. Read-only operation.
 
@@ -172,7 +177,8 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_net_dns(
         node: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Check DNS configuration and resolution on a node. Read-only operation.
 
@@ -202,7 +208,8 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_net_cilium_status(
         node: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Check Cilium agent health and status. Read-only operation.
 
@@ -229,7 +236,8 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool
     async def dr_net_cilium_connectivity(
         node: str,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Run a quick Cilium connectivity test. Read-only operation.
 
@@ -257,7 +265,8 @@ def register(mcp: FastMCP) -> None:
     async def dr_net_hubble_status(
         node: str,
         last_flows: int = 20,
-        ctx: Context = None,
+        *,
+        ctx: Context,
     ) -> dict:
         """Check Hubble relay health and recent flow events. Read-only operation.
 
